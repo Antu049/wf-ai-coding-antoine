@@ -47,6 +47,24 @@
   cursor: pointer;
 }
 
+/* Markierung am Ort des letzten Kartenklicks */
+#tipp-markierung {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 3px solid #ffd500;
+  border-radius: 50%;
+  background: #da291c;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  display: none;
+  z-index: 2;
+}
+
+#tipp-markierung.sichtbar {
+  display: block;
+}
+
 /* Kleine, graue Schrift für die Quellenangabe */
 .quelle {
   font-size: 0.8em;

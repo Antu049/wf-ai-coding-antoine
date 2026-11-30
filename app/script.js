@@ -1,39 +1,9 @@
-// Liste mit 30 Orten für das Spiel
+// Liste mit drei Orten für die erste Spielversion
 // Koordinaten in LV95 (Schweizer Koordinatensystem, in Metern)
-// Quelle: Ortssuche von swisstopo (geo.admin.ch), Punkt = Ortszentrum
 const orte = [
-  { name: "Zürich", e: 2682421, n: 1248697 },
-  { name: "Genève", e: 2499934, n: 1117986 },
-  { name: "Basel", e: 2611573, n: 1267443 },
-  { name: "Bern", e: 2599886, n: 1199768 },
-  { name: "Lausanne", e: 2537661, n: 1152937 },
-  { name: "Luzern", e: 2665513, n: 1211883 },
-  { name: "St. Gallen", e: 2745460, n: 1254297 },
-  { name: "Lugano", e: 2717245, n: 1096298 },
-  { name: "Locarno", e: 2704585, n: 1113724 },
-  { name: "Bellinzona", e: 2722437, n: 1117178 },
-  { name: "Biel/Bienne", e: 2586653, n: 1221366 },
-  { name: "Chur", e: 2759074, n: 1191520 },
-  { name: "Sion", e: 2593458, n: 1119464 },
-  { name: "Fribourg", e: 2578545, n: 1183859 },
-  { name: "Neuchâtel", e: 2561277, n: 1205023 },
-  { name: "Schaffhausen", e: 2690328, n: 1284817 },
-  { name: "Winterthur", e: 2697497, n: 1261849 },
-  { name: "Zermatt", e: 2623848, n: 1096268 },
-  { name: "Davos", e: 2781849, n: 1185179 },
-  // Riibi Chilbi (Hofstetten bei Brienz): Punkt selbst auf map.geo.admin.ch gewählt.
-  // radius: nur hier gibt es die vollen Punkte erst innerhalb von 200 m (sonst 5 km)
-  { name: "Riibi Chilbi", e: 2649114, n: 1178823, radius: 200 },
-  { name: "Thun", e: 2613677, n: 1177777 },
-  { name: "Aarau", e: 2646157, n: 1249125 },
-  { name: "Solothurn", e: 2607140, n: 1228675 },
-  { name: "Zug", e: 2681453, n: 1225207 },
-  { name: "Klingnau", e: 2660826, n: 1270587 },
-  { name: "Montreux", e: 2559488, n: 1143062 },
-  { name: "Brig", e: 2642791, n: 1129663 },
-  { name: "Grono", e: 2731772, n: 1123312 },
-  { name: "Nunningen", e: 2613599, n: 1249336 },
-  { name: "St. Moritz", e: 2783993, n: 1151418 }
+  { name: "Basel", e: 2611500, n: 1267300 },
+  { name: "Zürich", e: 2683000, n: 1248000 },
+  { name: "Bern", e: 2600800, n: 1199900 }
 ];
 
 // Das Element auf der Seite, in das der Ortsname kommt
@@ -361,6 +331,11 @@ document.addEventListener("mouseup", function (ereignis) {
 // ===== Klick auf die Karte =====
 
 const ergebnisElement = document.getElementById("ergebnis");
+const tippMarkierung = document.getElementById("tipp-markierung");
+
+// LV95-Koordinaten des letzten Tipps
+let tippE = null;
+let tippN = null;
 
 // Rechnet die Klick-Stelle (Pixel auf dem Bildschirm) in LV95-Koordinaten um
 function klickeAufKarte(x, y) {
@@ -370,11 +345,15 @@ function klickeAufKarte(x, y) {
   const anteilY = (y - rahmen.top) / rahmen.height;
 
   // Vom Anteil zu Metern im sichtbaren Ausschnitt (Achtung: n wird nach unten kleiner)
-  const e = sichtbar.eMin + anteilX * (sichtbar.eMax - sichtbar.eMin);
-  const n = sichtbar.nMax - anteilY * (sichtbar.nMax - sichtbar.nMin);
+  tippE = Math.round(sichtbar.eMin + anteilX * (sichtbar.eMax - sichtbar.eMin));
+  tippN = Math.round(sichtbar.nMax - anteilY * (sichtbar.nMax - sichtbar.nMin));
 
-  // Auf ganze Meter runden und anzeigen
-  ergebnisElement.textContent = "Geklickt bei E " + Math.round(e) + ", N " + Math.round(n);
+  // Der neue Tipp ersetzt die alte Markierung.
+  tippMarkierung.style.left = (anteilX * 100) + "%";
+  tippMarkierung.style.top = (anteilY * 100) + "%";
+  tippMarkierung.classList.add("sichtbar");
+
+  ergebnisElement.textContent = "Geklickt bei E " + tippE + ", N " + tippN;
 }
 
 

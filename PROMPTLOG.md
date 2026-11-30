@@ -36,3 +36,10 @@ Modus:     Browser-Chat (Claude)
 Prompt:    Die SPEC.md zu schreiben.
 Ergebnis:  Text für die SPEC.md 
 Korrektur: Die Idee (Swiss Guessr) war von mir. Fotos verworfen (zu kompliziert). Selbst entschieden: LV95-Koordinaten, swisstopo-Orthofoto und 30 Orte.
+
+### #3 · Tag 3
+Ziel:      Plan prüfen und erst dann umsetzen lassen
+Modus:     Agent (Plan → Umsetzen)
+Prompt:    Plane die User Story aus SPEC.md, nenne Dateien, Funktionen und Daten, frag nach, wenn etwas unklar ist.
+Ergebnis:  Plan mit 3 Orten aus SPEC.md und 3 app-Dateien. Umgesetzt: «Wo liegt Basel?» erscheint, Kartenklick setzt Punkt und zeigt LV95-Koordinaten.
+Korrektur: Erster Plan erfand 30 Orte und radius, gestrichen. Agent fand Tippfehler «sichtbbar» in script.js und korrigierte ihn. Im Browser getestet: Klick setzt Punkt, Ziehen setzt keinen.
