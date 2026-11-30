@@ -17,15 +17,18 @@ Für mich und meine Freunde – zum Spass und um die Schweiz besser kennenzulern
 // Koordinaten in LV95 (Schweizer Koordinatensystem, Meter)
 {
   name: "Locarno",   // Text
-  e: 2705100,        // Zahl (Ost-Koordinate)
-  n: 1114180         // Zahl (Nord-Koordinate)
+  e: 2704585,        // Zahl (Ost-Koordinate)
+  n: 1113724,        // Zahl (Nord-Koordinate)
+  radius: 200        // Zahl in Metern, freiwillig: eigener Radius für die vollen Punkte
 }
 ```
+- Der Punkt ist das Ortszentrum (Quelle: Ortssuche von swisstopo / map.geo.admin.ch).
+- `radius` gibt es nur bei einzelnen Orten (z. B. Riibi Chilbi: 200 m). Ohne `radius` gilt der normale Radius.
 
 ## Datenkarte
 | Frage | Meine App |
 | --- | --- |
-| Welche Daten gibt es? | Eine Liste mit Schweizer Orten (Name und LV95-Koordinaten) |
+| Welche Daten gibt es? | Eine Liste mit 30 Schweizer Ortschaften (Name, LV95-Koordinaten, evtl. eigener Radius) |
 | Welche Eingaben braucht es? | Klick auf die Karte, Knopf «Raten», Knopf «Nächste Runde» |
 | Welche Entscheidungen werden getroffen? | Wie viele Punkte gibt es? (Je näher, desto mehr Punkte) |
 | Was wird wiederholt? | 5 Runden pro Spiel |
@@ -36,12 +39,14 @@ Für mich und meine Freunde – zum Spass und um die Schweiz besser kennenzulern
 ### Meine Fragen
 - Wie viele Punkte gibt es für wie viele Kilometer?
   → Max. 5000 Punkte pro Runde. Je weiter weg, desto weniger Punkte. Die genaue Formel teste ich beim Programmieren.
+  → Innerhalb eines Radius um den Ort gibt es die vollen 5000 Punkte (eine Stadt ist ja kein Punkt).
+    Normaler Radius: 5 km (Vorschlag, teste ich beim Programmieren). Einzelne Orte haben einen eigenen, kleineren Radius.
 - Darf ich die swisstopo-Karte (Orthofoto) verwenden?
   → Ja, swisstopo-Daten sind frei nutzbar. Ich gebe die Quelle «© swisstopo» an.
 
 ### Fragen aus dem KI-Sparring (Copilot, Modus Ask)
 1. Welche Orte sollen vorkommen, und wie viele braucht es mindestens?
-   → Bekannte Städte, Berge und Seen der Schweiz. Mindestens 30 Orte.
+   → Nur Ortschaften (Städte und Dörfer), keine Berge und Seen. 30 Orte aus allen Sprachregionen.
 2. Kann ein Ort in einem Spiel mehrfach vorkommen?
    → Nein. Jede Runde zeigt einen anderen Ort.
 3. Was zählt als gültiger Tipp, und was passiert ohne Klick?
