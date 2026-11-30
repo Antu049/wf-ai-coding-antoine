@@ -1,0 +1,54 @@
+/* Die Karte: ein Rahmen, in dem zwei Bilder übereinander liegen */
+#karte {
+  position: relative;       /* Die Bilder werden innerhalb dieses Rahmens platziert */
+  max-width: 900px;
+  aspect-ratio: 900 / 575;  /* Gleiches Seitenverhältnis wie die Bilder von swisstopo */
+  outline: 2px solid #333;  /* Rahmen aussen herum (ändert die Grösse nicht) */
+  overflow: hidden;         /* Beim Ziehen und Zoomen nichts ausserhalb zeigen */
+  background: #2b2b2b;      /* Dunkelgrau, wo (noch) kein Bild ist */
+  cursor: grab;             /* Hand zeigt: hier kann man ziehen */
+  user-select: none;        /* Beim Ziehen nichts markieren */
+}
+
+/* Luftbild und Grenze liegen genau übereinander und füllen den Rahmen */
+#karte img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;    /* Vergrössern von der linken oberen Ecke aus */
+  pointer-events: none;     /* Die Maus «spürt» den Rahmen, nicht die Bilder */
+}
+
+/* Beim Zoomen: Bilder gleiten sanft (0.2 Sekunden) statt zu springen */
+#karte.gleitend img {
+  transition: transform 0.2s ease-out;
+}
+
+/* Landesgrenze: weisse Linie mit rotem Leuchten (wie die Schweizer Fahne) */
+#grenz-bild {
+  filter:
+    brightness(0)                  /* 1. Linie ganz schwarz machen */
+    invert(1)                      /* 2. Farben umkehren: schwarz wird weiss */
+    drop-shadow(0 0 1px #da291c)   /* 3. roter Schein, eng an der Linie */
+    drop-shadow(0 0 3px #da291c);  /* 4. roter Schein, etwas weiter */
+}
+
+/* Zoom-Knöpfe: gross und gut klickbar */
+#zoom-knoepfe {
+  margin-bottom: 8px;
+}
+
+#zoom-knoepfe button {
+  width: 40px;
+  height: 40px;
+  font-size: 1.4em;
+  cursor: pointer;
+}
+
+/* Kleine, graue Schrift für die Quellenangabe */
+.quelle {
+  font-size: 0.8em;
+  color: #666;
+}

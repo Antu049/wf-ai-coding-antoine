@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiss Guesser</title>
+    <link rel="stylesheet"
+        href="style.css">
+
+</head>
+<body>
+    <h1>Swiss Guesser</h1>
+    <p id="status">Punti</p>
+    <h2>Wo liegt <span id="ort-name"></span>?</h2>
+    <!-- Knöpfe zum Zoomen -->
+    <div id="zoom-knoepfe">
+        <button id="zoom-rein" title="Hineinzoomen">+</button>
+        <button id="zoom-raus" title="Herauszoomen">−</button>
+    </div>
+    <!-- Die Karte: zwei Bilder von swisstopo liegen übereinander -->
+    <!-- Die Adressen (src) setzt script.js, weil sie sich beim Zoomen ändern -->
+    <div id="karte">
+        <!-- Luftbild (Orthofoto) ohne Ortsnamen -->
+        <img id="karten-bild" alt="Luftbild der Schweiz">
+        <!-- Nur die Landesgrenze, auf durchsichtigem Hintergrund -->
+        <img id="grenz-bild" alt="">
+    </div>
+    <p class="quelle">Karte: © swisstopo</p>
+    Ergebnis: <span id="ergebnis">Noch nicht geklickt.</span>
+    <script src="script.js"></script>
+    
+</body>
+</html>

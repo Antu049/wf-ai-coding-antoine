@@ -21,6 +21,11 @@ Für mich und meine Freunde – zum Spass und um die Schweiz besser kennenzulern
   n: 1113724,        // Zahl (Nord-Koordinate)
   radius: 200        // Zahl in Metern, freiwillig: eigener Radius für die vollen Punkte
 }
+[
+  { name: "Basel", e: 2611500, n: 1267300 },
+  { name: "Zürich", e: 2683000, n: 1248000 },
+  { name: "Bern", e: 2600800, n: 1199900 }
+]
 ```
 - Der Punkt ist das Ortszentrum (Quelle: Ortssuche von swisstopo / map.geo.admin.ch).
 - `radius` gibt es nur bei einzelnen Orten (z. B. Riibi Chilbi: 200 m). Ohne `radius` gilt der normale Radius.
