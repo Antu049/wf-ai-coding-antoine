@@ -10,6 +10,7 @@ Für mich und meine Freunde – zum Spass und um die Schweiz besser kennenzulern
 - Als Spieler möchte ich einen Ort sehen und auf die Karte klicken, damit ich rate, wo er liegt.
 - Als Spieler möchte ich sehen, wie viele Kilometer ich daneben war, damit ich weiss, wie gut ich war.
 - Als Spieler möchte ich nach 5 Runden meine Punkte sehen, damit ich mich verbessern kann.
+- Als Spieler möchte ich die Karte vergrössern und verschieben, damit ich genauer klicken kann.
 
 ## Datenmodell
 ```
@@ -18,8 +19,7 @@ Für mich und meine Freunde – zum Spass und um die Schweiz besser kennenzulern
 {
   name: "Locarno",   // Text
   e: 2704585,        // Zahl (Ost-Koordinate)
-  n: 1113724,        // Zahl (Nord-Koordinate)
-  radius: 200        // Zahl in Metern, freiwillig: eigener Radius für die vollen Punkte
+  n: 1113724         // Zahl (Nord-Koordinate)
 }
 [
   { name: "Basel", e: 2611500, n: 1267300 },
@@ -27,14 +27,24 @@ Für mich und meine Freunde – zum Spass und um die Schweiz besser kennenzulern
   { name: "Bern", e: 2600800, n: 1199900 }
 ]
 ```
-- Der Punkt ist das Ortszentrum (Quelle: Ortssuche von swisstopo / map.geo.admin.ch).
-- `radius` gibt es nur bei einzelnen Orten (z. B. Riibi Chilbi: 200 m). Ohne `radius` gilt der normale Radius.
+- Alle 30 Orte stehen als Liste (Array) in script.js.
+- Der Punkt ist ungefähr das Ortszentrum. Die Koordinaten sind gerundet (etwa auf 1 km genau).
+  Sie wurden mit Hilfe von KI erstellt und auf der Karte kontrolliert.
+
+## Karte
+- Ausschnitt: die ganze Schweiz (LV95, E 2 480 000 – 2 840 000, N 1 070 000 – 1 300 000).
+- Drei Bilder liegen übereinander:
+  1. Relief (Berge) von swisstopo
+  2. Grosse Seen und Flüsse in Blau (eigene Datei gewaesser.svg)
+  3. Kantons- und Landesgrenzen von swisstopo, in Rot
+- Keine Ortsnamen auf der Karte – sonst könnte man die Antwort einfach ablesen.
+- Quellen: © swisstopo · Seen: Bundesamt für Statistik (BFS), GEOSTAT · Flüsse: Natural Earth
 
 ## Datenkarte
 | Frage | Meine App |
 | --- | --- |
-| Welche Daten gibt es? | Eine Liste mit 30 Schweizer Ortschaften (Name, LV95-Koordinaten, evtl. eigener Radius) |
-| Welche Eingaben braucht es? | Klick auf die Karte, Knopf «Raten», Knopf «Nächste Runde» |
+| Welche Daten gibt es? | Eine Liste mit 30 Schweizer Ortschaften (Name, LV95-Koordinaten) |
+| Welche Eingaben braucht es? | Klick auf die Karte, Knöpfe «Raten» und «Nächste Runde», Zoom-Knöpfe + und −, Karte mit der Maus ziehen |
 | Welche Entscheidungen werden getroffen? | Wie viele Punkte gibt es? (Je näher, desto mehr Punkte) |
 | Was wird wiederholt? | 5 Runden pro Spiel |
 | Was ist der Zustand? | Aktuelle Runde und Punktestand |
@@ -43,10 +53,11 @@ Für mich und meine Freunde – zum Spass und um die Schweiz besser kennenzulern
 ## Offene Fragen
 ### Meine Fragen
 - Wie viele Punkte gibt es für wie viele Kilometer?
-  → Max. 5000 Punkte pro Runde. Je weiter weg, desto weniger Punkte. Die genaue Formel teste ich beim Programmieren.
-  → Innerhalb eines Radius um den Ort gibt es die vollen 5000 Punkte (eine Stadt ist ja kein Punkt).
-    Normaler Radius: 5 km (Vorschlag, teste ich beim Programmieren). Einzelne Orte haben einen eigenen, kleineren Radius.
-- Darf ich die swisstopo-Karte (Orthofoto) verwenden?
+  → Max. 5000 Punkte pro Runde.
+  → Bis 5 km Distanz gibt es die vollen 5000 Punkte (eine Stadt ist ja kein Punkt).
+  → Danach gibt es pro Kilometer 25 Punkte weniger, aber nie weniger als 0.
+  → Ein eigener Radius pro Ort ist weggelassen, damit der Code einfach bleibt. Für alle Orte gilt 5 km.
+- Darf ich die Karten von swisstopo verwenden?
   → Ja, swisstopo-Daten sind frei nutzbar. Ich gebe die Quelle «© swisstopo» an.
 
 ### Fragen aus dem KI-Sparring (Copilot, Modus Ask)

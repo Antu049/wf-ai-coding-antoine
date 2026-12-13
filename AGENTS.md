@@ -4,7 +4,7 @@ Dies ist das Lernprojekt einer Einsteigerin /
 eines Einsteigers.
 
 - Nur HTML, CSS und Vanilla JavaScript.
-- Code bleibt in index.html, style.css, script.js.
+- Code bleibt in index.html, style.css, script.js (dazu nur das Bild gewaesser.svg).
 - Kleine Schritte: ein Feature pro Auftrag.
 - Erkläre jede Änderung auf Deutsch, einfach.
 - Frag nach, wenn etwas unklar ist.
@@ -22,7 +22,8 @@ eines Einsteigers.
 - PROMPTLOG.md schreibe ich selbst – diese Datei nicht verändern.
 
 ## Lernmodus
-- Schreibe einfachen, gut lesbaren Code mit kurzen deutschen Kommentaren.
+- Schreibe einfachen, gut lesbaren Code.
+- Kommentare kurz und auf Italienisch
 - Verwende sprechende deutsche Namen für Variablen und Funktionen (z. B. `punkte`, `zeigeFrage`).
 - Lieber einfach und verständlich als kurz und clever.
 - Wenn ich frage «Warum?», erkläre das Konzept – nicht nur die Lösung.
@@ -30,5 +31,7 @@ eines Einsteigers.
 ## Sicherheit
 - Keine Personendaten, Passwörter oder Schlüssel in Code, Kommentaren oder Beispieldaten.
 
-## Eigene Regeln (ab Tag 3)
-<!-- Ergänzen Sie hier Regeln für Ihr Projekt, z. B. Farben, Begriffe, Spielregeln. -->
+## Eigene Regeln 
+- Die Orte stehen nur im Array `orte` in script.js.
+- Keine Ortsnamen auf der Karte.
+- Keine neuen Dateien ohne Rückfrage.

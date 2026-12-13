@@ -3,17 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mein Projekt</title>
-  <link rel="stylesheet"
-        href="style.css">
+  <title>Swiss Guessr</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <h1>Hallo, Antoine!</h1>
-    <p>Das ist der Startpunkt für mein Projekt im Wahlfach «Programmieren lernen mit KI».</p>
+    <h1>Swiss Guessr</h1>
+    <p id="runde-text">Runde 1 von 5</p>
+    <h2>Wo liegt <span id="ort-name"></span>?</h2>
 
-    <button id="knopf">Klick mich</button>
-    <p id="ausgabe">Noch nicht geklickt.</p>
+    <!-- Knöpfe zum Zoomen -->
+    <div id="zoom-knoepfe">
+      <button id="zoom-rein">+</button>
+      <button id="zoom-raus">−</button>
+    </div>
+
+    <!-- Die Karte: ein Fenster mit Scrollbalken -->
+    <div id="karte">
+      <!-- Der Inhalt wird beim Zoomen breiter als das Fenster -->
+      <div id="karten-inhalt">
+        <!-- Karte der Schweiz von swisstopo, OHNE Ortsnamen, aus drei Bildern übereinander: -->
+        <!-- 1. Relief (Schatten der Berge), hell gemacht mit CSS -->
+        <img id="karten-bild" alt="Karte der Schweiz"
+          src="https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissalti3d-reliefschattierung&STYLES=&CRS=EPSG:2056&BBOX=2480000,1070000,2840000,1300000&WIDTH=1800&HEIGHT=1150&FORMAT=image/png">
+        <!-- 2. Nur die grossen Seen und Flüsse, blau (eigene Datei gewaesser.svg) -->
+        <img id="wasser-bild" class="ebene" alt="" src="gewaesser.svg">
+        <!-- 3. Kantons- und Landesgrenzen auf durchsichtigem Hintergrund -->
+        <img id="grenzen-bild" class="ebene" alt=""
+          src="https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissboundaries3d-kanton-flaeche.fill,ch.swisstopo.swissboundaries3d-land-flaeche.fill&STYLES=&CRS=EPSG:2056&BBOX=2480000,1070000,2840000,1300000&WIDTH=1800&HEIGHT=1150&FORMAT=image/png&TRANSPARENT=true">
+        <!-- Roter Punkt: mein Tipp -->
+        <div id="tipp-punkt" class="punkt"></div>
+        <!-- Grüner Punkt: der richtige Ort -->
+        <div id="ort-punkt" class="punkt"></div>
+      </div>
+    </div>
+    <p class="quelle">Karte: © swisstopo · Seen: Bundesamt für Statistik (BFS), GEOSTAT · Flüsse: Natural Earth</p>
+
+    <button id="raten-knopf" disabled>Raten</button>
+    <button id="weiter-knopf" disabled>Nächste Runde</button>
+
+    <p id="ergebnis">Klicke auf die Karte.</p>
+    <p id="punktestand">Punkte: 0</p>
   </main>
 
   <script src="script.js"></script>
