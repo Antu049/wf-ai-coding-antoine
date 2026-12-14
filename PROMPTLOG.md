@@ -196,4 +196,16 @@ Ergebnis:  Issue «Bester Punktestand speichern» mit Ziel, Akzeptanzkriterien u
 Korrektur: Feature passt zu AGENTS.md (localStorage, keine neuen Dateien). Auf GitHub eingetragen.
 ```
 
+### #14 · Tag 4 · Issue → PR
+```
+Ziel:      Feature «Bester Punktestand» vom Cloud-Agent bauen lassen
+Modus:     Cloud-Agent (GitHub Copilot, Issue #1 → PR #2)
+Prompt:    Issue #1 an Copilot zugewiesen.
+Ergebnis:  PR #2: Bester Punktestand wird mit localStorage gespeichert und angezeigt.
+           Funktioniert, aber ohne Kommentare auf Italienisch (Regel in AGENTS.md).
+Korrektur: In der PR geschrieben: «@copilot Bitte kurze Kommentare auf Italienisch
+           ergänzen, sonst nichts ändern.» Diff kontrolliert (nur 4 Kommentare neu),
+           eine Partie gespielt (Bestwert erscheint) → Merge.
+```
+
 
