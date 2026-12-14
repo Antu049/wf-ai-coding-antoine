@@ -52,6 +52,7 @@ const vollerRadius = 5;
 let spielOrte = [];   // i 5 posti di questa partita
 let runde = 0;        // round attuale (0 = primo)
 let punkte = 0;       // punti totali
+let besterPunktestand = Number(localStorage.getItem("besterPunktestand")) || 0;
 let tippE = null;     // dove ho cliccato
 let tippN = null;
 let geraten = false;  // ho già premuto «Raten»?
@@ -67,11 +68,13 @@ const ortName = document.getElementById("ort-name");
 const rundeText = document.getElementById("runde-text");
 const ergebnis = document.getElementById("ergebnis");
 const punktestand = document.getElementById("punktestand");
+const besterPunktestandText = document.getElementById("bester-punktestand");
 const ratenKnopf = document.getElementById("raten-knopf");
 const weiterKnopf = document.getElementById("weiter-knopf");
 const karte = document.getElementById("karte");
 const kartenInhalt = document.getElementById("karten-inhalt");
 
+besterPunktestandText.textContent = "Bester Punktestand: " + besterPunktestand;
 
 // ===== ZOOM =====
 
@@ -236,6 +239,11 @@ ratenKnopf.addEventListener("click", function () {
   // Ultimo round: mostra il totale
   if (runde === anzahlRunden - 1) {
     punktestand.textContent = "Spiel fertig! Total: " + punkte + " von " + (maxPunkte * anzahlRunden) + " Punkten";
+    if (punkte > besterPunktestand) {
+      besterPunktestand = punkte;
+      localStorage.setItem("besterPunktestand", besterPunktestand);
+      besterPunktestandText.textContent = "Bester Punktestand: " + besterPunktestand;
+    }
     weiterKnopf.textContent = "Neues Spiel";
   }
 });
