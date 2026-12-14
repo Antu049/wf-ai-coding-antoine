@@ -1,49 +1,38 @@
-# WF AI Coding – Starter-Projekt
+# Swiss Guessr
 
-Ihr Projekt für die vier Kurstage im Wahlfach **«Programmieren lernen mit KI»** (FHNW, HS 2026).
-Sie bauen eine kleine Web-App mit HTML, CSS und JavaScript – unterstützt von KI, aber von Ihnen verstanden und geprüft.
+Ein kleines Ratespiel zur Schweiz, gebaut im Wahlfach **«Programmieren lernen mit KI»** (FHNW, HS 2026).
 
-## Loslegen
+## Was macht die App?
 
-1. Auf GitHub **Use this template → Create a new repository** wählen.
-2. Namensmuster **`wf-ai-coding-vorname`**, Sichtbarkeit **Public** (an Tag 4 veröffentlichen wir mit GitHub Pages).
-3. Im neuen Repository **Code** → URL kopieren. In VS Code: Explorer → **Clone Repository** → URL einfügen → Ordner wählen → **Open**.
-4. «Do you trust the authors?» → **Yes, I trust the authors**.
-5. Rechtsklick auf `index.html` → **Show Preview** (Extension *Live Preview* von Microsoft).
+- Das Spiel zeigt den Namen eines Ortes in der Schweiz.
+- Ich klicke auf der Karte dorthin, wo ich den Ort vermute.
+- Mit **Raten** sehe ich den richtigen Ort und die Distanz in km.
+- Je näher, desto mehr Punkte (max. 5000 pro Runde).
+- Ein Spiel hat 5 Runden mit 30 möglichen Orten.
+- Die Karte kann man zoomen und mit der Maus verschieben.
 
-**Klappt lokal nicht?** Auf GitHub **Use this template → Open in a codespace** – VS Code im Browser, ohne Installation.
+## Starten
 
-## Hello-Agent-Check
+Die App läuft nur lokal (keine GitHub Pages):
 
-| # | Schritt | Was Sie tun |
-| --- | --- | --- |
-| 1 | Starter öffnen | Live Preview starten – die Seite erscheint. |
-| 2 | Code erklären lassen | Copilot Chat, Modus **Ask**: «Erkläre mir in 3 Sätzen, was script.js macht.» |
-| 3 | Kleine Änderung | Modus **Agent**: «Ändere die Überschrift in «Hallo, [Name]!» und färbe sie blau.» Diff lesen – dann bewusst **Keep** oder **Undo**. |
-| 4 | Speicherstand | Commit «Setup ok» und Push zu GitHub (Quellcodeverwaltung in VS Code). |
-| 5 | Ampel grün | Setup fertig – helfen Sie Ihren Nachbarn. |
+1. Repository herunterladen oder klonen.
+2. `index.html` im Browser öffnen (oder in VS Code mit *Live Preview*).
 
-## Was ist in diesem Ordner?
+Für die Karte braucht es eine Internetverbindung (Bilder von swisstopo).
+
+## Dateien
 
 | Datei | Wozu |
 | --- | --- |
 | `index.html` | Struktur der Seite |
 | `style.css` | Aussehen |
-| `script.js` | Verhalten |
-| `SPEC.md` | Projektsteckbrief: Idee, Nutzer:in, User Stories, Datenmodell – wächst ab Tag 1 |
-| `PROMPTLOG.md` | Ihr KI-Journal: Ziel, Modus, Ergebnis, eigene Korrektur – jeder KI-Einsatz |
-| `AGENTS.md` | Regeln für die KI in diesem Projekt (Lernmodus) – ab Tag 3 ergänzen Sie eigene |
-| `CLAUDE.md` | Verweist Claude Code auf AGENTS.md |
-| `.github/copilot-instructions.md` | Verweist GitHub Copilot auf AGENTS.md |
+| `script.js` | Spiellogik und die Liste der 30 Orte |
+| `gewaesser.svg` | Grosse Seen und Flüsse auf der Karte |
+| `SPEC.md` | Projektsteckbrief |
+| `AGENTS.md` | Regeln für die KI |
+| `PROMPTLOG.md` | KI-Journal |
+| `TESTLISTE.md` | Testfälle |
 
-## Drei Regeln für KI im Kurs
+## Quellen
 
-1. **Erlaubt und erwünscht** – KI-Nutzung ist ausdrücklich erlaubt und wird im Prompt-Log dokumentiert.
-2. **Was ich nicht erklären kann, ist nicht meins** – im Erklär-Gespräch an Tag 4 erklären Sie eine Stelle Ihres Codes, die der Dozent auswählt.
-3. **Keine sensiblen Daten** – keine Personendaten, Passwörter oder Schlüssel in Prompts oder im Repository. Das Repository ist öffentlich.
-
-## Nachschlagen
-
-- VS Code: https://code.visualstudio.com/docs
-- GitHub Copilot: https://docs.github.com/copilot
-- MDN Web Docs (HTML, CSS, JavaScript): https://developer.mozilla.org
+Karte: © swisstopo · Seen: Bundesamt für Statistik (BFS), GEOSTAT · Flüsse: Natural Earth
